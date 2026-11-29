@@ -1,0 +1,374 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:'Inter','Noto Sans Devanagari','Noto Color Emoji',sans-serif;color:#eef3f8}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 800px at 70% 40%,#0f2a44 0%,#081726 55%,#040a12 100%)}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
+.layer{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0}
+.h1{font-family:'Inter Display','Inter';font-weight:800;letter-spacing:-2px;line-height:1.04}
+.w{display:inline-block;will-change:transform,opacity,filter}
+.saffron{color:#f2a541}.green{color:#39d98a}.red{color:#ff5a5f}.muted{color:#8aa3b8}
+.tag{font-size:24px;font-weight:800;letter-spacing:6px;text-transform:uppercase;color:#f2a541}
+.daypill{display:inline-flex;align-items:center;gap:14px;padding:12px 24px;border-radius:40px;background:rgba(242,165,65,.12);border:2px solid rgba(242,165,65,.5);font-weight:800;font-size:30px;letter-spacing:3px;color:#ffd59a;font-variant-numeric:tabular-nums}
+.daypill .dot{width:14px;height:14px;border-radius:50%;background:#f2a541;box-shadow:0 0 16px #f2a541}
+/* phone */
+.phone{width:440px;height:880px;border-radius:60px;background:#0b0f14;border:3px solid #26313d;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 10px #121a23;overflow:hidden}
+.phone .notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:140px;height:30px;border-radius:20px;background:#000;z-index:5}
+.phone .bar{height:132px;background:#1f5c4f;padding:62px 26px 0;display:flex;gap:16px;align-items:center}
+.phone .av{width:52px;height:52px;border-radius:50%;background:#a8d8cf;color:#103;font-weight:800;display:grid;place-items:center;font-size:24px}
+.phone .gname{font-weight:700;font-size:23px}.phone .gsub{font-size:15px;opacity:.8}
+.phone .chat{position:absolute;top:132px;left:0;right:0;bottom:0;background:#e9e1d6;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.bub{background:#fff;color:#18222b;border-radius:16px;padding:12px 16px;font-size:20px;line-height:1.3;max-width:88%;box-shadow:0 2px 3px rgba(0,0,0,.12);transform-origin:left bottom}
+.bub b{display:block;font-size:15px;margin-bottom:3px}
+.notif{background:rgba(245,247,250,.98);color:#17212b;border-radius:30px;padding:26px 30px;display:flex;gap:24px;align-items:center;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.ring{position:absolute;left:50%;top:46%;border-radius:50%;border:4px solid rgba(57,217,138,.9);box-shadow:0 0 30px rgba(57,217,138,.35),inset 0 0 30px rgba(57,217,138,.2);transform:translate(-50%,-50%)}
+.notif .ic{width:76px;height:76px;border-radius:20px;background:#25b864;display:grid;place-items:center;font-size:42px;flex:none}
+.notif small{display:block;font-size:22px;color:#6b7785;margin-bottom:4px}.notif span{font-size:34px;font-weight:700;line-height:1.2}
+.float{position:absolute;font-weight:800;font-size:40px;color:#39d98a;text-shadow:0 0 24px rgba(57,217,138,.6)}
+/* timeline */
+.chip{position:absolute;z-index:2;width:240px;height:120px;border-radius:22px;border:2px solid #2b4257;background:#122436;display:flex;flex-direction:column;justify-content:center;padding:0 22px}
+.chip .n{font-size:16px;font-weight:700;color:#8aa3b8;letter-spacing:1.5px}
+.chip .t{font-size:27px;font-weight:800;line-height:1.1;margin-top:4px}
+.chip .d{position:absolute;left:0;right:0;top:132px;text-align:center;font-size:20px;font-weight:700;color:#5f7387;letter-spacing:2px}
+.track{position:absolute;z-index:1;height:6px;border-radius:3px;background:#1d3348}
+.fill{position:absolute;z-index:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#f2a541,#ff5a5f)}
+.counter{font-family:'Inter Display','Inter';font-weight:800;font-size:150px;letter-spacing:-4px;font-variant-numeric:tabular-nums}
+.label{font-size:26px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#8aa3b8}
+.bigbar{position:absolute;height:90px;border-radius:18px;background:#16293b;overflow:hidden}
+.bigbar .f{height:100%;background:linear-gradient(90deg,#f2a541,#ff7a45)}
+.row{position:absolute;left:260px;display:flex;align-items:center;gap:28px;font-size:44px;font-weight:700}
+.mark{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:900}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 6px);mix-blend-mode:overlay;opacity:0}
+.shield{filter:drop-shadow(0 0 40px rgba(57,217,138,.55))}
+.glow{position:absolute;border-radius:50%;border:4px solid #39d98a}
+.case{position:absolute;left:50%;top:50%;width:1240px;transform:translate(-50%,-50%);background:rgba(10,20,32,.92);border:2px solid rgba(255,90,95,.55);border-radius:28px;padding:48px 60px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.case .k{font-size:22px;font-weight:800;letter-spacing:5px;color:#ff8a8d;text-transform:uppercase}
+.case .q{font-family:'Inter Display';font-weight:800;font-size:64px;line-height:1.12;letter-spacing:-1.5px;margin-top:16px}
+.case .s{font-size:20px;color:#8aa3b8;margin-top:22px}
+</style></head>
+<body><div id="stage"><div id="cam"><div class="grid" id="grid"></div>
+
+<!-- ============ S0: cold open (0-2.6) ============ -->
+<div class="layer" id="s0" style="background:#03070c">
+  <div id="rings"></div>
+  <div class="abs" id="n0wrap" style="left:50%;top:46%;width:1100px">
+    <div class="notif" id="n0"><div class="ic">💬</div><div><small>WhatsApp · now</small><span>You were added to<br>"VIP Stock Learning Group 📈"</span></div></div>
+  </div>
+  <div class="abs" id="d0" style="left:0;right:0;top:740px;text-align:center"><span class="daypill"><span class="dot"></span>DAY 1</span></div>
+</div>
+
+<!-- ============ S1: the lure (2.6-8.6) ============ -->
+<div class="layer" id="s1">
+  <div class="abs" id="d1" style="left:150px;top:250px"><span class="daypill"><span class="dot"></span><span id="d1t">DAY 1</span></span></div>
+  <div class="abs h1" id="s1cap" style="left:150px;top:350px;font-size:104px"><span class="w">It</span> <span class="w">starts</span> <span class="w">with</span><br><span class="w saffron">free</span> <span class="w saffron">tips.</span></div>
+  <div class="abs muted" id="s1sub" style="left:154px;top:610px;font-size:36px;font-weight:600;line-height:1.35">A "professor". 248 happy members.<br>Profits every single day.</div>
+  <div id="floats"></div>
+  <div class="abs phone" id="phone1" style="left:1160px;top:100px">
+    <div class="notch"></div>
+    <div class="bar"><div class="av">V</div><div><div class="gname">VIP Stock Learning 📈</div><div class="gsub">Prof. Mehta, Neha, +248</div></div></div>
+    <div class="chat">
+      <div class="bub" id="b1"><b style="color:#b5432f">Prof. Mehta</b>FREE tip today at 9:15 AM 🚀</div>
+      <div class="bub" id="b2"><b style="color:#7b4fb0">Suresh K</b>Made ₹42,000 today 🙏🙏</div>
+      <div class="bub" id="b3"><b style="color:#b07a1f">Kavita</b>18% profit this week 💰</div>
+      <div class="bub" id="b4"><b style="color:#2a6fb0">Neha (Assistant)</b>Guaranteed returns. Zero risk.<br>Join today only! ✅</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ S2: the trap (8.6-19.2) ============ -->
+<div class="layer" id="s2">
+  <div id="s2main">
+    <div class="abs h1" id="s2cap" style="left:160px;top:110px;font-size:76px"><span class="w">Then</span> <span class="w">the</span> <span class="w">trap</span> <span class="w">closes</span> <span class="w">in,</span><br><span class="w saffron">stage</span> <span class="w saffron">by</span> <span class="w saffron">stage.</span></div>
+    <div class="track" id="trk" style="left:280px;top:487px;width:1360px"></div>
+    <div class="fill" id="trkf" style="left:280px;top:487px;width:0"></div>
+    <div id="chips"></div>
+    <div class="abs label" id="ctrLabel" style="left:160px;top:690px">Money sent</div>
+    <div class="abs counter" id="ctr" style="left:150px;top:730px">₹0</div>
+    <div class="abs" id="fakeProfit" style="left:1080px;top:750px;font-size:34px;font-weight:700;line-height:1.35">
+      <div class="muted" style="font-size:22px;letter-spacing:3px;text-transform:uppercase">App shows "profit"</div>
+      <div class="green" id="fp" style="font-size:72px;font-weight:800;font-family:'Inter Display'">₹14,85,000</div>
+    </div>
+    <div class="abs h1 red" id="gone" style="left:0;right:0;top:930px;text-align:center;font-size:60px">Group deleted. Number blocked.</div>
+  </div>
+  <div class="case" id="case"><div class="k">This really happens</div><div class="q">In 2026, a retired engineer in Pune lost <span class="red">₹4.4 crore</span> exactly this way.</div><div class="s">Source: Pune police, as reported by Gulf News</div></div>
+</div>
+
+<!-- ============ S3: the scale (19.2-26) ============ -->
+<div class="layer" id="s3">
+  <div class="abs label" id="s3l" style="left:260px;top:150px">In 2025, Indians lost</div>
+  <div class="abs counter" id="crore" style="left:250px;top:190px;font-size:170px">₹0 crore</div>
+  <div class="abs" id="s3b" style="left:260px;top:430px;width:1400px">
+    <div class="bigbar" style="position:relative;width:1400px"><div class="f" id="bf" style="width:0"></div></div>
+    <div style="margin-top:20px;font-size:40px;font-weight:700"><span class="saffron" id="pct" style="font-size:56px;font-weight:800">0%</span>&nbsp; went to <span class="saffron">fake investment schemes</span></div>
+  </div>
+  <div class="row" id="r1" style="top:690px"><div class="mark" style="background:#1d3a2c;color:#39d98a">✓</div><span>Spam filters check the caller's number</span></div>
+  <div class="row" id="r2" style="top:780px"><div class="mark" style="background:#1d3a2c;color:#39d98a">✓</div><span>They check the link</span></div>
+  <div class="row" id="r3" style="top:870px"><div class="mark" id="r3m" style="background:#3a1d22;color:#ff5a5f">✗</div><span>They can't read a <span class="red">6-week group chat</span></span></div>
+  <div class="abs muted" id="src" style="left:260px;bottom:40px;font-size:22px">Source: I4C, National Cyber Crime Reporting Portal data, 2025</div>
+</div>
+
+<!-- ============ S4: rewind + SatarkAI (26-34) ============ -->
+<div class="layer" id="s4">
+  <div id="tl4">
+    <div class="track" id="trk4" style="left:280px;top:487px;width:1360px"></div>
+    <div class="fill" id="trk4f" style="left:280px;top:487px;width:1360px"></div>
+    <div id="chips4"></div>
+    <div class="abs" id="rew" style="left:160px;top:150px;display:flex;align-items:center;gap:30px">
+      <span class="h1" style="font-size:70px;color:#c8d6e2;letter-spacing:6px">⏪ REWIND</span>
+      <span class="daypill" style="font-size:34px"><span class="dot"></span><span id="d4t">DAY 32</span></span>
+    </div>
+    <div class="abs counter red" id="ctr4" style="left:150px;top:730px">₹4,72,000</div>
+    <div class="glow" id="glow" style="left:0;top:0;width:0;height:0"></div>
+    <svg class="abs shield" id="sh4" viewBox="0 0 64 64" style="left:0;top:0;width:150px;height:150px"><path d="M32 4 8 12v18c0 15 10 26 24 30 14-4 24-15 24-30V12z" fill="#1f4c72" stroke="#39d98a" stroke-width="2"/><path d="M22 33l7 7 14-15" stroke="#f2a541" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="abs h1" id="what" style="left:160px;top:720px;font-size:84px"><span class="w">What</span> <span class="w">if</span> <span class="w">someone</span><br><span class="w">warned</span> <span class="w">you</span> <span class="w green">here?</span></div>
+  </div>
+  <div class="scan" id="scan"></div>
+  <div class="layer" id="end" style="display:grid;place-items:center">
+    <div style="text-align:center;position:relative">
+      <div id="halo" style="position:absolute;left:50%;top:110px;width:600px;height:600px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(57,217,138,.22) 0%,rgba(57,217,138,0) 65%)"></div>
+      <svg class="shield" id="endsh" viewBox="0 0 64 64" style="width:220px;height:220px;position:relative"><defs><linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="sc"><path d="M32 4 8 12v18c0 15 10 26 24 30 14-4 24-15 24-30V12z"/></clipPath></defs><path d="M32 4 8 12v18c0 15 10 26 24 30 14-4 24-15 24-30V12z" fill="#1f4c72" stroke="#39d98a" stroke-width="1.5"/><path d="M22 33l7 7 14-15" stroke="#f2a541" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#sc)"><rect id="sweepr" x="-40" y="0" width="24" height="64" fill="url(#sweep)" transform="skewX(-20)"/></g></svg>
+      <div class="h1" id="word" style="font-size:150px;margin-top:20px;position:relative">Satark<span class="saffron">AI</span></div>
+      <div id="dev" style="font-size:46px;font-weight:600;color:#8aa3b8;margin-top:6px;position:relative">सतर्क AI</div>
+      <div id="tag" style="font-size:52px;font-weight:700;margin-top:34px;position:relative"><span class="w">Check</span> <span class="w">before</span> <span class="w">you</span> <span class="w saffron">invest.</span></div>
+    </div>
+  </div>
+</div>
+<div class="vig"></div>
+</div><div class="flash" id="flash"></div></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const inr = (n) => { n = Math.round(n); const s = String(n); if (s.length <= 3) return s; return s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + s.slice(-3); };
+const set = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+const show = (el, op, tx = 0, ty = 0, sc = 1, extra = "") => set(el, { opacity: op, transform: `translate(${tx}px,${ty}px) scale(${sc}) ${extra}` });
+const rnd = (i) => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };   // deterministic noise
+// kinetic words: each .w rises in with a blur, staggered
+function words(el, t, start, stag = 0.09, dur = 0.45) {
+  el.querySelectorAll(".w").forEach((w, i) => {
+    const q = eo(p(t, start + i * stag, start + i * stag + dur));
+    set(w, { opacity: q, transform: `translateY(${(1 - q) * 46}px)`, filter: `blur(${(1 - q) * 10}px)` });
+  });
+}
+
+const STAGES = ["Hook", "Trust", "Fake app", "Deposit", "Pay “tax”", "Gone"];
+const DAYS = ["Day 1", "Day 7", "Day 15", "Day 18", "Day 30", "Day 32"];
+const CX = (i) => 160 + i * 272;
+function buildChips(host, pref, withDays) {
+  STAGES.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "chip"; d.id = pref + i; d.style.left = CX(i) + "px"; d.style.top = "430px";
+    d.innerHTML = `<div class="n">STAGE ${i + 1}</div><div class="t">${s}</div>` + (withDays ? `<div class="d">${DAYS[i].toUpperCase()}</div>` : "");
+    host.appendChild(d);
+  });
+}
+buildChips($("chips"), "c", true); buildChips($("chips4"), "q", false);
+const FL = [["+₹42,000", 820, 1.9], ["+18%", 1690, 2.3], ["+₹1,20,000", 800, 2.9], ["+9.5%", 1720, 3.3], ["+₹65,000", 850, 3.8], ["+22%", 1680, 4.2]];
+FL.forEach(([txt], i) => { const d = document.createElement("div"); d.className = "float"; d.id = "f" + i; d.textContent = txt; $("floats").appendChild(d); });
+const MONEY = [0, 0, 25000, 175000, 472000, 472000];
+for (let i = 0; i < 3; i++) { const r = document.createElement("div"); r.className = "ring"; r.id = "ring" + i; $("rings").appendChild(r); }
+
+// scene windows
+const W0 = [0, 2.6], W1 = [2.6, 8.6], W2 = [8.6, 19.2], W3 = [19.2, 26.0], W4 = [26.0, 34.0];
+const T2 = (i) => 1.2 + i * 1.15;     // S2 local: stage i lights
+const GONE = T2(5);                   // 6.95 local = 15.55 global
+
+function seek(t) {
+  ["s0", "s1", "s2", "s3", "s4"].forEach((id) => $(id).style.display = "none");
+  $("grid").style.transform = `translate(${-t * 6}px, ${-t * 3}px)`;
+  let cam = 1, camX = 0, camY = 0, flash = 0, flashCol = "255,90,95";
+
+  // ---------------- S0 cold open ----------------
+  if (t < W0[1] + 0.2) {
+    const u = t - W0[0];
+    $("s0").style.display = "block";
+    const inq = eo(p(u, 0.25, 0.65));
+    const buzz = (u > 0.35 && u < 0.63) || (u > 0.75 && u < 1.03) ? Math.sin(u * 160) * 9 : 0;
+    const out = eio(p(u, 2.15, 2.6));
+    set($("n0wrap"), { transform: `translate(-50%,-50%) translate(${buzz}px,${(1 - inq) * 60}px) scale(${(1.08 + 0.17 * back(inq)) * (1 - 0.5 * out)})`, opacity: inq * (1 - out) });
+    [0.35, 0.75, 1.15].forEach((a, i) => {
+      const q = p(u, a, a + 1.1), R = 300 + 900 * eo(q);
+      set($("ring" + i), { width: 2 * R + "px", height: 2 * R + "px", opacity: (q > 0 && q < 1) ? (1 - q) * 0.9 * (1 - out) : 0 });
+    });
+    const dq = eo(p(u, 1.05, 1.45));
+    show($("d0"), dq * (1 - out), 0, (1 - dq) * 20);
+    $("s0").style.opacity = 1 - p(u, 2.4, 2.6);
+  }
+
+  // ---------------- S1 the lure ----------------
+  if (t >= W1[0] - 0.05 && t < W1[1] + 0.05) {
+    const u = t - W1[0];
+    $("s1").style.display = "block";
+    const out = eio(p(u, 5.45, 6.0));
+    cam = 1 + 0.045 * p(u, 0, 6);
+    const pin = eo(p(u, 0, 0.8));
+    show($("phone1"), 1 - out, -out * 260, (1 - pin) * 900, 1, `rotate(${(1 - pin) * 6}deg)`);
+    ["b1", "b2", "b3", "b4"].forEach((id, i) => {
+      const a = 1.0 + i * 0.6, q = p(u, a, a + 0.32);
+      show($(id), q, 0, (1 - eo(q)) * 30, 0.85 + 0.15 * back(q));
+    });
+    words($("s1cap"), u, 0.25, 0.1);
+    show($("s1cap"), 1 - out, -out * 200);
+    const sb = eo(p(u, 1.1, 1.7));
+    show($("s1sub"), sb * (1 - out), (1 - sb) * -40 - out * 200);
+    const dq = eo(p(u, 0.6, 1.0));
+    show($("d1"), dq * (1 - out), -out * 200);
+    const day = 1 + Math.round(13 * eio(p(u, 2.6, 4.6)));
+    $("d1t").textContent = "DAY " + day;
+    FL.forEach(([, x, a], i) => {
+      const q = p(u, a, a + 2.2), el = $("f" + i);
+      set(el, { left: x + "px", top: (820 - eo(q) * 520) + "px", opacity: (q > 0 && q < 1) ? Math.sin(q * Math.PI) * (1 - out) : 0, transform: `scale(${0.8 + q * 0.4})` });
+    });
+    $("s1").style.filter = out > 0 ? `blur(${out * 8}px)` : "none";
+  }
+
+  // ---------------- S2 the trap ----------------
+  if (t >= W2[0] - 0.05 && t < W2[1] + 0.05) {
+    const u = t - W2[0];
+    $("s2").style.display = "block";
+    const fade = 1 - p(u, 10.0, 10.6);
+    const caseIn = eo(p(u, 8.0, 8.6));
+    cam = 1 + 0.04 * p(u, 0, 7) - 0.02 * caseIn;
+    words($("s2cap"), u, 0.05, 0.07);
+    $("s2cap").style.opacity = fade;
+    STAGES.forEach((_, i) => {
+      const lit = p(u, T2(i), T2(i) + 0.35), goneT = p(u, GONE, GONE + 0.3);
+      const el = $("c" + i), appear = eo(p(u, 0.3 + i * 0.07, 0.8 + i * 0.07));
+      const color = goneT > 0 ? `rgba(255,90,95,${0.4 + 0.6 * Math.max(lit, goneT)})` : `rgba(242,165,65,${0.25 + 0.75 * lit})`;
+      set(el, { opacity: appear * fade, transform: `translateY(${(1 - appear) * 40}px) scale(${1 + 0.1 * Math.sin(lit * Math.PI)})`,
+        borderColor: lit > 0 || goneT > 0 ? color : "#2b4257", background: goneT > 0 ? "#3d1419" : (lit > 0 ? "#3a2a10" : "#122436") });
+      el.querySelector(".t").style.color = goneT > 0 ? "#ff8a8d" : (lit > 0 ? "#ffd59a" : "#eef3f8");
+      el.querySelector(".d").style.color = lit > 0 ? (goneT > 0 ? "#ff8a8d" : "#f2a541") : "#3f5468";
+    });
+    const prog = clamp((u - T2(0)) / (GONE - T2(0)));
+    set($("trk"), { opacity: eo(p(u, 0.4, 0.9)) * fade });
+    set($("trkf"), { width: 1360 * prog + "px", opacity: fade });
+    let val = 0;
+    for (let i = 0; i < STAGES.length; i++) {
+      const prev = i ? MONEY[i - 1] : 0;
+      if (u >= T2(i)) val = prev + (MONEY[i] - prev) * eo(p(u, T2(i), T2(i) + 0.8));
+    }
+    const cin = eo(p(u, 0.8, 1.3));
+    show($("ctr"), cin * fade); show($("ctrLabel"), cin * fade);
+    $("ctr").textContent = "₹" + inr(val);
+    $("ctr").style.color = u >= GONE ? "#ff5a5f" : (u >= T2(2) ? "#ffd59a" : "#eef3f8");
+    const fpq = eo(p(u, T2(2) + 0.3, T2(2) + 0.8));
+    show($("fakeProfit"), fpq * fade, (1 - fpq) * 40);
+    $("fp").style.textDecoration = u >= GONE ? "line-through" : "none";
+    $("fp").style.color = u >= GONE ? "#5f7387" : "#39d98a";
+    const g = eo(p(u, GONE + 0.15, GONE + 0.55));
+    show($("gone"), g * fade, 0, (1 - g) * 20, 0.9 + 0.1 * g);
+    // glitch on "Gone"
+    const gl = p(u, GONE, GONE + 0.75);
+    const glitching = gl > 0 && gl < 1;
+    const k = Math.floor(t * 30);
+    const off = glitching ? (1 - gl) * 18 : 0;
+    $("s2main").style.filter = glitching ? `drop-shadow(${off}px 0 0 rgba(255,0,70,.75)) drop-shadow(${-off}px 0 0 rgba(0,230,255,.6))` : "none";
+    $("s2main").style.transform = glitching ? `translate(${(rnd(k) - .5) * 40 * (1 - gl)}px, ${(rnd(k + 7) - .5) * 24 * (1 - gl)}px) skewX(${(rnd(k + 3) - .5) * 6 * (1 - gl)}deg)` : "none";
+    if (u >= GONE && u < GONE + 0.5) flash = 0.35 * (1 - p(u, GONE, GONE + 0.5));
+    // real case card
+    $("s2main").style.opacity = 1 - 0.78 * caseIn;
+    set($("case"), { opacity: caseIn * fade, transform: `translate(-50%,-50%) translateY(${(1 - caseIn) * 40}px) scale(${0.96 + 0.04 * caseIn})` });
+  }
+
+  // ---------------- S3 the scale ----------------
+  if (t >= W3[0] - 0.05 && t < W3[1] + 0.05) {
+    const u = t - W3[0];
+    $("s3").style.display = "block";
+    const fade = 1 - p(u, 6.25, 6.8);
+    cam = 1.04 - 0.04 * eo(p(u, 0, 1.2));
+    const li = eo(p(u, 0.05, 0.5));
+    show($("s3l"), li * fade, (1 - li) * -30);
+    const cr = eo(p(u, 0.2, 1.6));
+    show($("crore"), eo(p(u, 0.2, 0.6)) * fade, 0, 0, 0.9 + 0.1 * eo(p(u, 0.2, 0.7)));
+    $("crore").innerHTML = `₹${inr(19813 * cr)} <span style="font-size:90px">crore</span>`;
+    const bi = eo(p(u, 1.6, 2.0));
+    show($("s3b"), bi * fade, 0, (1 - bi) * 30);
+    const bp = eio(p(u, 1.8, 2.7));
+    $("bf").style.width = (77 * bp) + "%";
+    $("pct").textContent = Math.round(77 * bp) + "%";
+    ["r1", "r2", "r3"].forEach((id, i) => {
+      const a = 2.9 + i * 0.6, q = eo(p(u, a, a + 0.38));
+      show($(id), q * fade, (1 - q) * -50);
+    });
+    const pulse = p(u, 4.5, 5.4);
+    $("r3m").style.transform = `scale(${1 + 0.35 * Math.sin(pulse * Math.PI)})`;
+    $("r3").style.color = pulse > 0 ? "#ffd2d3" : "#eef3f8";
+    show($("src"), eo(p(u, 2.2, 2.8)) * fade);
+  }
+
+  // ---------------- S4 rewind + brand ----------------
+  if (t >= W4[0] - 0.05) {
+    const u = t - W4[0];
+    $("s4").style.display = "block";
+    const enter = eo(p(u, 0, 0.3));
+    const exitTL = eio(p(u, 3.4, 3.9));
+    const rw = eio(p(u, 0.2, 1.6));
+    const pos = 5 - 3 * rw;
+    const rewinding = u < 1.7;
+    const k = Math.floor(t * 30);
+    $("scan").style.opacity = rewinding ? 0.9 : 0;
+    const jit = rewinding ? (rnd(k) - .5) * 14 : 0;
+    $("tl4").style.transform = rewinding ? `translateX(${jit}px) skewX(${(rnd(k + 5) - .5) * 4}deg)` : "none";
+    $("tl4").style.filter = rewinding ? `drop-shadow(6px 0 0 rgba(255,0,70,.45)) drop-shadow(-6px 0 0 rgba(0,230,255,.4))` : "none";
+    show($("rew"), (rewinding ? (0.6 + 0.4 * Math.abs(Math.sin(u * 7))) : 0) * enter);
+    $("d4t").textContent = "DAY " + Math.round(32 - 17 * rw);
+    const caught = u >= 1.6;
+    STAGES.forEach((_, i) => {
+      const el = $("q" + i);
+      const past = i > pos + 0.01, target = i === 2 && caught, dim = caught && i > 2;
+      let border = "#ff5a5f", bg = "#3d1419", col = "#ff8a8d";
+      if (past) { border = "#2b4257"; bg = "#122436"; col = "#5f7387"; }
+      if (i < 2) { border = "#3a536a"; bg = "#122436"; col = "#c8d6e2"; }
+      if (target) { border = "#39d98a"; bg = "#0f3a27"; col = "#9ff0c6"; }
+      if (dim) { border = "#1c2b39"; bg = "#0c1824"; col = "#3a4d5f"; }
+      const pop = target ? back(p(u, 1.6, 2.0)) : 1;
+      set(el, { opacity: enter * (1 - exitTL), borderColor: border, background: bg, transform: `scale(${target ? 1 + 0.08 * pop : 1})` });
+      el.querySelector(".t").style.color = col;
+    });
+    set($("trk4"), { opacity: enter * (1 - exitTL) });
+    set($("trk4f"), { width: (1360 * pos / 5) + "px", opacity: enter * (1 - exitTL), background: caught ? "linear-gradient(90deg,#f2a541,#39d98a)" : "linear-gradient(90deg,#f2a541,#ff5a5f)" });
+    const money = 472000 - (472000 - 25000) * rw;
+    $("ctr4").textContent = "₹" + inr(money);
+    $("ctr4").style.color = caught ? "#39d98a" : "#ff5a5f";
+    show($("ctr4"), enter * (1 - eo(p(u, 1.8, 2.2))));
+    const sx = CX(2) + 120 - 75, sy = 250, drop = p(u, 1.6, 2.15);
+    show($("sh4"), clamp(drop * 3) * (1 - exitTL), sx, sy - 260 * (1 - back(drop)), 0.7 + 0.3 * eo(drop));
+    if (u >= 1.95 && u < 2.3) flash = 0.22 * (1 - p(u, 1.95, 2.3)), flashCol = "57,217,138";
+    const gr = p(u, 1.9, 3.1), R = 60 + 420 * eo(gr);
+    set($("glow"), { left: (CX(2) + 120 - R) + "px", top: (490 - R) + "px", width: 2 * R + "px", height: 2 * R + "px", opacity: (gr > 0 && gr < 1) ? (1 - gr) * 0.85 : 0 });
+    words($("what"), u, 2.1, 0.08);
+    $("what").style.opacity = 1 - exitTL;
+    cam = caught ? 1 + 0.03 * eo(p(u, 1.6, 3.4)) : 1.02;
+    // end card
+    const e1 = p(u, 3.9, 4.6), e2 = eo(p(u, 4.3, 4.9)), e3 = eo(p(u, 4.7, 5.2));
+    $("end").style.opacity = u >= 3.9 ? 1 : 0;
+    $("end").style.display = u >= 3.9 ? "grid" : "none";
+    show($("endsh"), clamp(e1 * 2), 0, (1 - back(e1)) * -80, 0.6 + 0.4 * back(e1));
+    const sw = p(u, 4.7, 5.5);
+    $("sweepr").setAttribute("x", String(-40 + 120 * sw));
+    show($("word"), e2, 0, (1 - e2) * 30);
+    show($("dev"), e3, 0, (1 - e3) * 20);
+    words($("tag"), u, 5.0, 0.12, 0.5);
+    $("halo").style.opacity = String(clamp(e1 * 2) * (0.75 + 0.25 * Math.sin(u * 2.2)));
+    if (u >= 3.9) cam = 1 + 0.025 * p(u, 3.9, 8);
+    if (u >= 4.0 && u < 4.4) flash = Math.max(flash, 0.12 * (1 - p(u, 4.0, 4.4))), flashCol = "255,255,255";
+    $("s4").style.opacity = 1 - p(u, 7.6, 8.0) * 0.15;
+  }
+
+  $("cam").style.transform = `translate(${camX}px,${camY}px) scale(${cam})`;
+  set($("flash"), { opacity: flash, background: `rgb(${flashCol})` });
+}
+window.seek = seek;
+seek(0);
+</script>
+</body></html>

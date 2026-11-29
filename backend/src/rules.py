@@ -241,6 +241,35 @@ def _is_official(host: str) -> bool:
     return any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
 
 
+PAID_RE = re.compile(r"\b(paid|sent|transferred|deposited|invested|debited)\b|भरले|भेजे|दिए|पाठवले|जमा", re.I)
+
+
+def extract_payments(text: str) -> list[dict]:
+    """Payments the user says they made, in the order they appear: each amount
+    paired with the transaction ID that follows it. Amounts the scammer is only
+    asking for (a 'fee to unlock') are left out."""
+    amts = [(m.start(), m.end(), m.group(1)) for m in AMOUNT_RE.finditer(text)]
+    utrs = [(m.start(), m.group(1)) for m in UTR_RE.finditer(text)]
+    used, out = set(), []
+    for i, (s, e, raw) in enumerate(amts):
+        nxt = amts[i + 1][0] if i + 1 < len(amts) else len(text)
+        utr = next((u for (p, u) in utrs if e <= p < min(nxt, e + 90) and u not in used), None)
+        before = text[max(0, s - 30):s]
+        if utr or PAID_RE.search(before):
+            try:
+                val = float(raw.replace(",", ""))
+            except ValueError:
+                continue
+            if utr:
+                used.add(utr)
+            out.append({"amount": val, "utr": utr})
+    seen = {p["utr"] for p in out}
+    for _, u in utrs:
+        if u not in seen:
+            seen.add(u); out.append({"amount": None, "utr": u})
+    return out
+
+
 def extract_entities(text: str) -> dict:
     upis = sorted({m.group(1) for m in UPI_RE.finditer(text) if "." not in m.group(1).split("@")[1]})
     # drop things that are actually emails
@@ -254,6 +283,7 @@ def extract_entities(text: str) -> dict:
         except ValueError:
             pass
     return {
+        "payments": extract_payments(text),
         "upi_ids": upis,
         "urls": urls,
         "amounts": amounts,

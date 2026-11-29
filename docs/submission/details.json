@@ -1,0 +1,17 @@
+{
+  "_how_to_use": "Fill these in, then run: python docs/submission/build_pdfs.py  (empty values show as highlighted [fill in] boxes in the PDF)",
+  "team_name": "Anvesha",
+  "team_id": "TM-90B82E503FB",
+  "team_members": "Nandini Patil, Rameshwari Satpute, Trusha Kulkarni",
+  "builder_alias": "nandinipatil08, rameshwaris, tru05",
+  "live_url": "https://z3lkpdvy79.execute-api.ap-southeast-2.amazonaws.com",
+  "repo_url": "",
+  "video_url": "",
+  "deploy_date": "28 Nov 2026",
+  "result_scams_caught": "",
+  "result_genuine_flagged": "",
+  "result_user_test": "",
+  "result_clarity": "",
+  "result_headline": "",
+  "bedrock_enabled": "no"
+}

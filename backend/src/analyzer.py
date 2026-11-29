@@ -140,7 +140,10 @@ def analyze(payload: dict) -> dict:
         system = SYSTEM_PROMPT.format(playbook=_playbook_for_prompt(), ids=", ".join(f'"{k}"' for k in SCAMS))
         model = _clean_model(aws.parse_json(aws.ask_model(system, user_msg, images)))
     except Exception as e:
-        notes.append("Demo mode: AI model off, showing rule-based result only." if aws.MOCK else f"AI model unavailable ({type(e).__name__}); showing rule-based result only.")
+        # Log for us (CloudWatch); don't show users an error-looking note. The rule engine result stands on its own.
+        print(f"AI model unavailable, rule-based result only: {type(e).__name__}: {e}")
+        if aws.MOCK:
+            notes.append("Demo mode: AI model off, showing rule-based result only.")
 
     # 3) Second rule pass including text the model read (covers Hindi/Marathi screenshots)
     full_text = base_text
@@ -285,7 +288,12 @@ def _complaint(ents: dict, scam_id: str | None, payload: dict) -> dict:
     ]
     utrs = ents.get("utrs") or []
     upis = ents.get("upi_ids") or []
-    if amounts or utrs:
+    pays = [p for p in (ents.get("payments") or []) if isinstance(p, dict)]
+    if pays:
+        for i, p in enumerate(pays):
+            amt = f"₹{p['amount']:,.0f}" if isinstance(p.get("amount"), (int, float)) else "[amount]"
+            lines.append(f"  {i + 1}. Amount {amt}, UTR {p.get('utr') or '[UTR / transaction ID]'}, Date/time [date, time]")
+    elif amounts or utrs:
         n = max(len(amounts), len(utrs), 1)
         for i in range(n):
             amt = f"₹{amounts[i]:,.0f}" if i < len(amounts) and isinstance(amounts[i], (int, float)) else (str(amounts[i]) if i < len(amounts) else "[amount]")

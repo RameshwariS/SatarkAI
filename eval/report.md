@@ -1,6 +1,6 @@
 # SatarkAI evaluation report
 
-Run on 2026-11-20 12:40 against local code. AI model used on 0/25 messages. Average time per check: 0.0s.
+Run on 2026-11-29 12:15 against live site http://localhost:8000. AI model used on 0/25 messages. Average time per check: 0.0s.
 
 **No real messages yet.** Add real, anonymised messages (source = news / family / volunteer) before quoting any accuracy number.
 

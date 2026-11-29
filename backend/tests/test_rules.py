@@ -129,3 +129,29 @@ def test_real_bank_links_not_flagged():
 def test_blackrock_club_still_flagged():
     r = rules.analyze_text("Join at https://blackrock-elite-in.com/register")
     assert any(f.id == "lookalike_domain" for f in r.flags)
+
+
+def test_lambda_serves_website():
+    get = lambda p: app.handler({"requestContext": {"http": {"method": "GET"}}, "rawPath": p})
+    r = get("/")
+    assert r["statusCode"] == 200 and "text/html" in r["headers"]["Content-Type"] and "SatarkAI" in r["body"]
+    r = get("/app.js")
+    assert r["statusCode"] == 200 and "javascript" in r["headers"]["Content-Type"]
+    r = get("/icons/icon-192.png")
+    assert r["statusCode"] == 200 and r.get("isBase64Encoded") and r["headers"]["Content-Type"] == "image/png"
+    r = get("/manifest.webmanifest")
+    assert "manifest" in r["headers"]["Content-Type"]
+    # path traversal never escapes the web folder
+    r = get("/../../backend/src/app.py")
+    assert "def handler" not in r["body"]
+    r = get("/%2e%2e/%2e%2e/etc/passwd")
+    assert "root:" not in r["body"]
+    # API still works
+    assert get("/api/health")["statusCode"] == 200
+
+
+def test_payments_pair_in_order_and_skip_demanded_fee():
+    t = ("Paid ₹25,000 to shreeganesh.traders@ybl UTR 432198765432 on 12 Nov. Then paid ₹75,000 "
+         "UTR 432198700011 on 14 Nov. Now app says pay withdrawal fee of ₹40,000 to unlock my profit.")
+    pays = rules.extract_entities(t)["payments"]
+    assert pays == [{"amount": 25000.0, "utr": "432198765432"}, {"amount": 75000.0, "utr": "432198700011"}]

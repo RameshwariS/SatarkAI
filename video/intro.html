@@ -1,0 +1,297 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#050d17;font-family:'Inter','Noto Sans Devanagari','Noto Color Emoji',sans-serif;color:#eef3f8}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 800px at 70% 40%,#0f2a44 0%,#081726 55%,#040a12 100%)}
+.layer{position:absolute;inset:0}
+.abs{position:absolute}
+.grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px}
+.h1{font-family:'Inter Display','Inter';font-weight:800;letter-spacing:-2px;line-height:1.02}
+.saffron{color:#f2a541}.green{color:#39d98a}.red{color:#ff5a5f}.muted{color:#8aa3b8}
+/* phone */
+.phone{width:440px;height:880px;border-radius:60px;background:#0b0f14;border:3px solid #26313d;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 10px #121a23;overflow:hidden}
+.phone .notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:140px;height:30px;border-radius:20px;background:#000;z-index:5}
+.phone .bar{height:132px;background:#1f5c4f;padding:62px 26px 0;display:flex;gap:16px;align-items:center}
+.phone .av{width:52px;height:52px;border-radius:50%;background:#a8d8cf;color:#103;font-weight:800;display:grid;place-items:center;font-size:24px}
+.phone .gname{font-weight:700;font-size:23px}.phone .gsub{font-size:15px;opacity:.8}
+.phone .chat{position:absolute;top:132px;left:0;right:0;bottom:0;background:#e9e1d6;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.bub{background:#fff;color:#18222b;border-radius:16px;padding:12px 16px;font-size:20px;line-height:1.3;max-width:88%;box-shadow:0 2px 3px rgba(0,0,0,.12);transform-origin:left bottom}
+.bub b{display:block;font-size:15px;margin-bottom:3px}
+.notif{position:absolute;left:18px;right:18px;top:50px;background:rgba(245,247,250,.97);color:#17212b;border-radius:22px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:6}
+.notif .ic{width:44px;height:44px;border-radius:12px;background:#25b864;display:grid;place-items:center;font-size:24px}
+.notif small{display:block;font-size:14px;color:#6b7785}.notif span{font-size:18px;font-weight:600}
+.float{position:absolute;font-weight:800;font-size:40px;color:#39d98a;text-shadow:0 0 24px rgba(57,217,138,.6)}
+/* timeline */
+.chip{position:absolute;z-index:2;width:240px;height:120px;border-radius:22px;border:2px solid #2b4257;background:#122436;display:flex;flex-direction:column;justify-content:center;padding:0 22px}
+.chip .n{font-size:16px;font-weight:700;color:#8aa3b8;letter-spacing:1.5px}
+.chip .t{font-size:27px;font-weight:800;line-height:1.1;margin-top:4px}
+.track{position:absolute;z-index:1;height:6px;border-radius:3px;background:#1d3348}
+.fill{position:absolute;z-index:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#f2a541,#ff5a5f)}
+.counter{font-family:'Inter Display','Inter';font-weight:800;font-size:150px;letter-spacing:-4px;font-variant-numeric:tabular-nums}
+.label{font-size:26px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#8aa3b8}
+.bigbar{position:absolute;height:90px;border-radius:18px;background:#16293b;overflow:hidden}
+.bigbar .f{height:100%;background:linear-gradient(90deg,#f2a541,#ff7a45)}
+.row{position:absolute;left:260px;display:flex;align-items:center;gap:28px;font-size:44px;font-weight:700}
+.mark{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:900}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px);mix-blend-mode:overlay}
+.shield{filter:drop-shadow(0 0 40px rgba(57,217,138,.55))}
+.glow{position:absolute;border-radius:50%;border:4px solid #39d98a}
+</style></head>
+<body><div id="stage"><div class="grid" id="grid"></div>
+
+<!-- ============ SCENE 1: the invite (0-7s) ============ -->
+<div class="layer" id="s1">
+  <div class="abs h1" id="s1cap" style="left:150px;top:350px;font-size:100px">It starts with<br><span class="saffron">free tips.</span></div>
+  <div class="abs muted" id="s1sub" style="left:154px;top:600px;font-size:36px;font-weight:600;max-width:760px;line-height:1.35">A "professor". 248 happy members.<br>Profits every single day.</div>
+  <div id="floats"></div>
+  <div class="abs phone" id="phone1" style="left:1160px;top:100px">
+    <div class="notch"></div>
+    <div class="notif" id="notif"><div class="ic">💬</div><div><small>WhatsApp · now</small><span>You were added to<br>VIP Stock Learning Group 📈</span></div></div>
+    <div class="bar"><div class="av">V</div><div><div class="gname">VIP Stock Learning 📈</div><div class="gsub">Prof. Mehta, Neha, +248</div></div></div>
+    <div class="chat">
+      <div class="bub" id="b1"><b style="color:#b5432f">Prof. Mehta</b>FREE tip today at 9:15 AM 🚀</div>
+      <div class="bub" id="b2"><b style="color:#7b4fb0">Suresh K</b>Made ₹42,000 today 🙏🙏</div>
+      <div class="bub" id="b3"><b style="color:#b07a1f">Kavita</b>18% profit this week 💰</div>
+      <div class="bub" id="b4"><b style="color:#2a6fb0">Neha (Assistant)</b>Guaranteed returns. Zero risk.<br>Join today only! ✅</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCENE 2: the trap closes in (7-16s) ============ -->
+<div class="layer" id="s2">
+  <div class="abs h1" id="s2cap" style="left:160px;top:110px;font-size:76px">Then the trap closes in,<br><span class="saffron">stage by stage.</span></div>
+  <div class="track" id="trk" style="left:280px;top:487px;width:1360px"></div>
+  <div class="fill" id="trkf" style="left:280px;top:487px;width:0"></div>
+  <div id="chips"></div>
+  <div class="abs label" id="ctrLabel" style="left:160px;top:660px">Money sent</div>
+  <div class="abs counter" id="ctr" style="left:150px;top:700px">₹0</div>
+  <div class="abs" id="fakeProfit" style="left:1080px;top:720px;font-size:34px;font-weight:700;line-height:1.35">
+    <div class="muted" style="font-size:22px;letter-spacing:3px;text-transform:uppercase">App shows "profit"</div>
+    <div class="green" id="fp" style="font-size:72px;font-weight:800;font-family:'Inter Display'">₹14,85,000</div>
+  </div>
+  <div class="abs h1 red" id="gone" style="left:0;right:0;top:880px;text-align:center;font-size:64px">Group deleted. Number blocked.</div>
+</div>
+
+<!-- ============ SCENE 3: the scale and the gap (16-23s) ============ -->
+<div class="layer" id="s3">
+  <div class="abs label" id="s3l" style="left:260px;top:150px">In 2025, Indians lost</div>
+  <div class="abs counter" id="crore" style="left:250px;top:190px;font-size:170px">₹0 crore</div>
+  <div class="abs" id="s3b" style="left:260px;top:430px;width:1400px">
+    <div class="bigbar" style="position:relative;width:1400px"><div class="f" id="bf" style="width:0"></div></div>
+    <div style="margin-top:20px;font-size:40px;font-weight:700"><span class="saffron" id="pct" style="font-size:56px;font-weight:800">0%</span>&nbsp; went to <span class="saffron">fake investment schemes</span></div>
+  </div>
+  <div class="row" id="r1" style="top:690px"><div class="mark" style="background:#1d3a2c;color:#39d98a">✓</div>Spam filters check the caller's number</div>
+  <div class="row" id="r2" style="top:780px"><div class="mark" style="background:#1d3a2c;color:#39d98a">✓</div>They check the link</div>
+  <div class="row" id="r3" style="top:870px"><div class="mark" style="background:#3a1d22;color:#ff5a5f">✗</div><span>They can't read a <span class="red">6-week group chat</span></span></div>
+  <div class="abs muted" id="src" style="left:260px;bottom:40px;font-size:22px">Source: I4C, National Cyber Crime Reporting Portal data, 2025</div>
+</div>
+
+<!-- ============ SCENE 4: rewind + SatarkAI (23-30s) ============ -->
+<div class="layer" id="s4">
+  <div id="chips4"></div>
+  <div class="track" id="trk4" style="left:280px;top:487px;width:1360px"></div>
+  <div class="fill" id="trk4f" style="left:280px;top:487px;width:1360px"></div>
+  <div class="abs h1" id="rew" style="left:160px;top:150px;font-size:70px;color:#8aa3b8;letter-spacing:6px">⏪ REWIND</div>
+  <div class="abs counter red" id="ctr4" style="left:150px;top:700px">₹4,72,000</div>
+  <div class="glow" id="glow" style="left:0;top:0;width:0;height:0"></div>
+  <svg class="abs shield" id="sh4" viewBox="0 0 64 64" style="width:150px;height:150px"><path d="M32 4 8 12v18c0 15 10 26 24 30 14-4 24-15 24-30V12z" fill="#1f4c72" stroke="#39d98a" stroke-width="2"/><path d="M22 33l7 7 14-15" stroke="#f2a541" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="abs h1" id="what" style="left:160px;top:690px;font-size:84px">What if someone<br>warned you <span class="green">here?</span></div>
+  <div class="scan" id="scan"></div>
+  <!-- end card -->
+  <div class="layer" id="end" style="display:grid;place-items:center">
+    <div style="text-align:center">
+      <svg class="shield" id="endsh" viewBox="0 0 64 64" style="width:220px;height:220px"><path d="M32 4 8 12v18c0 15 10 26 24 30 14-4 24-15 24-30V12z" fill="#1f4c72" stroke="#39d98a" stroke-width="1.5"/><path d="M22 33l7 7 14-15" stroke="#f2a541" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="h1" id="word" style="font-size:150px;margin-top:20px">Satark<span class="saffron">AI</span></div>
+      <div id="dev" style="font-size:46px;font-weight:600;color:#8aa3b8;margin-top:6px">सतर्क AI</div>
+      <div id="tag" style="font-size:52px;font-weight:700;margin-top:34px">Check before you invest.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));                    // 0..1 progress in [a,b]
+const eo = (x) => 1 - Math.pow(1 - x, 3);                           // ease out
+const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const inr = (n) => { n = Math.round(n); const s = String(n); if (s.length <= 3) return s; const last = s.slice(-3); return s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + last; };
+const set = (el, o) => { for (const k in o) el.style[k] = o[k]; };
+const show = (el, op, tx = 0, ty = 0, sc = 1) => set(el, { opacity: op, transform: `translate(${tx}px,${ty}px) scale(${sc})` });
+
+// ---- build chips for scenes 2 & 4 ----
+const STAGES = ["Hook", "Trust", "Fake app", "Deposit", "Pay “tax”", "Gone"];
+const CX = (i) => 160 + i * 272;
+function buildChips(host, pref) {
+  STAGES.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "chip"; d.id = pref + i; d.style.left = CX(i) + "px"; d.style.top = "430px";
+    d.innerHTML = `<div class="n">STAGE ${i + 1}</div><div class="t">${s}</div>`;
+    host.appendChild(d);
+  });
+}
+buildChips($("chips"), "c"); buildChips($("chips4"), "d");
+
+// ---- floating profit particles (deterministic) ----
+const FL = [["+₹42,000", 820, 3.0], ["+18%", 1690, 3.5], ["+₹1,20,000", 800, 4.1], ["+9.5%", 1720, 4.6], ["+₹65,000", 850, 5.2], ["+22%", 1680, 5.6]];
+FL.forEach(([txt], i) => { const d = document.createElement("div"); d.className = "float"; d.id = "f" + i; d.textContent = txt; $("floats").appendChild(d); });
+
+// money sent at each stage reached
+const MONEY = [0, 0, 25000, 175000, 472000, 472000];
+const T2 = (i) => 7.8 + i * 1.15;   // when stage i lights up
+
+function seek(t) {
+  // background drift
+  $("grid").style.transform = `translate(${-t * 6}px, ${-t * 3}px)`;
+
+  // ---------------- SCENE 1 ----------------
+  const s1 = t < 7.2;
+  $("s1").style.display = s1 ? "block" : "none";
+  if (s1) {
+    const out = eio(p(t, 6.3, 7.0));
+    const pin = eo(p(t, 0.1, 1.0));
+    show($("phone1"), 1 - out, 0, (1 - pin) * 900 - out * 120, 1 - out * 0.08);
+    const ni = eo(p(t, 0.9, 1.3)), no = p(t, 2.2, 2.6);
+    show($("notif"), ni * (1 - no), 0, (1 - ni) * -120 - no * 40);
+    ["b1", "b2", "b3", "b4"].forEach((id, i) => {
+      const a = 2.1 + i * 0.8, q = p(t, a, a + 0.35);
+      show($(id), q, 0, (1 - eo(q)) * 30, 0.85 + 0.15 * back(q));
+    });
+    const c = eo(p(t, 0.5, 1.3));
+    show($("s1cap"), c * (1 - out), (1 - c) * -60);
+    const sb = eo(p(t, 1.4, 2.1));
+    show($("s1sub"), sb * (1 - out), (1 - sb) * -40);
+    FL.forEach(([, x, a], i) => {
+      const q = p(t, a, a + 2.4);
+      const el = $("f" + i);
+      set(el, { left: x + "px", top: (820 - eo(q) * 520) + "px", opacity: (q > 0 && q < 1) ? Math.sin(q * Math.PI) * (1 - out) : 0, transform: `scale(${0.8 + q * 0.4})` });
+    });
+  }
+
+  // ---------------- SCENE 2 ----------------
+  const s2 = t >= 6.9 && t < 16.2;
+  $("s2").style.display = s2 ? "block" : "none";
+  if (s2) {
+    const fade = 1 - p(t, 15.5, 16.1);
+    const hin = eo(p(t, 7.0, 7.7));
+    show($("s2cap"), hin * fade, (1 - hin) * -60);
+    let reached = -1;
+    STAGES.forEach((_, i) => {
+      const q = p(t, T2(i), T2(i) + 0.35);
+      if (t >= T2(i)) reached = i;
+      const el = $("c" + i);
+      const appear = eo(p(t, 7.2 + i * 0.07, 7.7 + i * 0.07));
+      const lit = q;
+      const goneT = p(t, T2(5), T2(5) + 0.3);
+      const color = i === 5 || goneT > 0 ? `rgba(255,90,95,${0.25 + 0.6 * Math.max(lit, goneT)})` : `rgba(242,165,65,${0.25 + 0.75 * lit})`;
+      set(el, { opacity: appear * fade, transform: `translateY(${(1 - appear) * 40}px) scale(${1 + 0.08 * Math.sin(lit * Math.PI)})`,
+        borderColor: lit > 0 ? color : "#2b4257", background: lit > 0 ? (goneT > 0 ? "#3d1419" : "#3a2a10") : "#122436" });
+      el.querySelector(".t").style.color = lit > 0 ? (goneT > 0 ? "#ff8a8d" : "#ffd59a") : "#eef3f8";
+    });
+    // track fill
+    const prog = clamp((t - T2(0)) / (T2(5) - T2(0)));
+    set($("trk"), { opacity: eo(p(t, 7.3, 7.8)) * fade });
+    set($("trkf"), { width: 1360 * prog + "px", opacity: fade });
+    // counter: animate between stage values
+    let val = 0;
+    for (let i = 0; i < STAGES.length; i++) {
+      const prev = i ? MONEY[i - 1] : 0;
+      if (t >= T2(i)) val = prev + (MONEY[i] - prev) * eo(p(t, T2(i), T2(i) + 0.8));
+    }
+    const cin = eo(p(t, 7.6, 8.2));
+    const shake = t > T2(5) && t < T2(5) + 0.6 ? Math.sin(t * 90) * 10 * (1 - p(t, T2(5), T2(5) + 0.6)) : 0;
+    show($("ctr"), cin * fade, shake);
+    show($("ctrLabel"), cin * fade);
+    $("ctr").textContent = "₹" + inr(val);
+    $("ctr").style.color = t >= T2(5) ? "#ff5a5f" : (t >= T2(2) ? "#ffd59a" : "#eef3f8");
+    // fake profit shown from stage 3, struck through when gone
+    const fpq = eo(p(t, T2(2) + 0.3, T2(2) + 0.8));
+    show($("fakeProfit"), fpq * fade, (1 - fpq) * 40);
+    const strike = t >= T2(5);
+    $("fp").style.textDecoration = strike ? "line-through" : "none";
+    $("fp").style.color = strike ? "#5f7387" : "#39d98a";
+    const g = eo(p(t, T2(5) + 0.2, T2(5) + 0.6));
+    show($("gone"), g * fade, 0, (1 - g) * 20, 0.9 + 0.1 * g);
+  }
+
+  // ---------------- SCENE 3 ----------------
+  const s3 = t >= 16.0 && t < 23.2;
+  $("s3").style.display = s3 ? "block" : "none";
+  if (s3) {
+    const fade = 1 - p(t, 22.5, 23.1);
+    const li = eo(p(t, 16.1, 16.6));
+    show($("s3l"), li * fade, (1 - li) * -30);
+    const cr = eo(p(t, 16.3, 17.9));
+    show($("crore"), eo(p(t, 16.3, 16.7)) * fade, 0, 0, 0.9 + 0.1 * eo(p(t, 16.3, 16.8)));
+    $("crore").innerHTML = `₹${inr(19813 * cr)} <span style="font-size:90px">crore</span>`;
+    const bi = eo(p(t, 18.0, 18.4));
+    show($("s3b"), bi * fade, 0, (1 - bi) * 30);
+    const bp = eio(p(t, 18.2, 19.2));
+    $("bf").style.width = (77 * bp) + "%";
+    $("pct").textContent = Math.round(77 * bp) + "%";
+    ["r1", "r2", "r3"].forEach((id, i) => {
+      const a = 19.5 + i * 0.75, q = eo(p(t, a, a + 0.4));
+      show($(id), q * fade, (1 - q) * -50);
+    });
+    show($("src"), eo(p(t, 19.0, 19.6)) * fade);
+  }
+
+  // ---------------- SCENE 4 ----------------
+  const s4 = t >= 23.0;
+  $("s4").style.display = s4 ? "block" : "none";
+  if (s4) {
+    const enter = eo(p(t, 23.0, 23.4));
+    const exitTL = eio(p(t, 26.6, 27.2));
+    const rw = eio(p(t, 23.4, 24.8));                 // rewind progress
+    const pos = 5 - 3 * rw;                           // from stage 6 (idx5) back to stage 3 (idx2)
+    // scanlines + jitter during rewind
+    const rewinding = t >= 23.0 && t < 24.9;
+    $("scan").style.opacity = rewinding ? 0.9 : 0;
+    const jit = rewinding ? Math.sin(t * 70) * 6 : 0;
+    show($("rew"), (rewinding ? (0.55 + 0.45 * Math.abs(Math.sin(t * 6))) : 0) * enter, jit);
+    STAGES.forEach((_, i) => {
+      const el = $("d" + i);
+      const past = i > pos + 0.01;                    // stages "undone"
+      const target = i === 2 && t >= 24.8;
+      const dim = t >= 24.8 && i > 2;
+      let border = "#ff5a5f", bg = "#3d1419", col = "#ff8a8d";
+      if (past) { border = "#2b4257"; bg = "#122436"; col = "#5f7387"; }
+      if (i < 2) { border = "#3a536a"; bg = "#122436"; col = "#c8d6e2"; }
+      if (target) { border = "#39d98a"; bg = "#0f3a27"; col = "#9ff0c6"; }
+      if (dim) { border = "#1c2b39"; bg = "#0c1824"; col = "#3a4d5f"; }
+      const pop = target ? back(p(t, 24.8, 25.2)) : 1;
+      set(el, { opacity: enter * (1 - exitTL), borderColor: border, background: bg, transform: `translateX(${jit}px) scale(${target ? 1 + 0.08 * pop : 1})` });
+      el.querySelector(".t").style.color = col;
+    });
+    set($("trk4"), { opacity: enter * (1 - exitTL) });
+    set($("trk4f"), { width: (1360 * pos / 5) + "px", opacity: enter * (1 - exitTL), background: t >= 24.8 ? "linear-gradient(90deg,#f2a541,#39d98a)" : "linear-gradient(90deg,#f2a541,#ff5a5f)" });
+    // counter reverses
+    const money = 472000 - (472000 - 25000) * rw;
+    $("ctr4").textContent = "₹" + inr(money);
+    $("ctr4").style.color = t >= 24.8 ? "#39d98a" : "#ff5a5f";
+    show($("ctr4"), enter * (1 - eo(p(t, 25.0, 25.4))), jit);
+    // shield drops onto stage 3 chip
+    const sx = CX(2) + 120 - 75, sy = 250;
+    const drop = p(t, 24.8, 25.4);
+    show($("sh4"), clamp(drop * 3) * (1 - exitTL), sx, sy - 220 * (1 - back(drop)), 0.7 + 0.3 * eo(drop));
+    // glow ring
+    const gr = p(t, 25.1, 26.3);
+    const R = 60 + 380 * eo(gr);
+    set($("glow"), { left: (CX(2) + 120 - R) + "px", top: (490 - R) + "px", width: 2 * R + "px", height: 2 * R + "px", opacity: (gr > 0 && gr < 1) ? (1 - gr) * 0.8 : 0 });
+    const w = eo(p(t, 25.3, 25.9));
+    show($("what"), w * (1 - exitTL), (1 - w) * -50);
+    // end card
+    const e1 = p(t, 27.1, 27.8), e2 = eo(p(t, 27.6, 28.2)), e3 = eo(p(t, 28.1, 28.7)), e4 = eo(p(t, 28.5, 29.1));
+    $("end").style.opacity = t >= 27.1 ? 1 : 0;
+    show($("endsh"), clamp(e1 * 2), 0, (1 - back(e1)) * -80, 0.6 + 0.4 * back(e1));
+    show($("word"), e2, 0, (1 - e2) * 30);
+    show($("dev"), e3, 0, (1 - e3) * 20);
+    show($("tag"), e4, 0, (1 - e4) * 20);
+  }
+}
+window.seek = seek;
+seek(0);
+</script>
+</body></html>

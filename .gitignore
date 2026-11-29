@@ -4,4 +4,6 @@ __pycache__/
 samconfig.toml
 *.pyc
 .env
+backend/src/web/
+
 .venv

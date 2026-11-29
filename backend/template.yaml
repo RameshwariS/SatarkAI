@@ -5,10 +5,20 @@ Description: >
   scam signs and helps victims act in the first hour. Campus to Cloud Hackathon.
 
 Parameters:
+  UseCloudFront:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+    Description: >
+      "true" = serve the site from S3 behind CloudFront. "false" = Lambda serves the
+      site itself through API Gateway (works on new accounts before CloudFront is enabled).
   BedrockModelId:
     Type: String
     Default: amazon.nova-lite-v1:0
     Description: Bedrock model or inference profile ID (must support images via the Converse API).
+
+Conditions:
+  WithCdn: !Equals [!Ref UseCloudFront, "true"]
 
 Globals:
   Function:
@@ -68,10 +78,23 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /api/{proxy+}
             Method: ANY
+        SiteRoot:            # the website itself (used when CloudFront is off)
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /
+            Method: GET
+        SiteFiles:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /{proxy+}
+            Method: ANY
 
   # ---------- Website: private S3 bucket behind CloudFront ----------
   WebBucket:
     Type: AWS::S3::Bucket
+    Condition: WithCdn
     Properties:
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
@@ -81,6 +104,7 @@ Resources:
 
   WebOAC:
     Type: AWS::CloudFront::OriginAccessControl
+    Condition: WithCdn
     Properties:
       OriginAccessControlConfig:
         Name: !Sub "${AWS::StackName}-oac"
@@ -90,6 +114,7 @@ Resources:
 
   Cdn:
     Type: AWS::CloudFront::Distribution
+    Condition: WithCdn
     Properties:
       DistributionConfig:
         Enabled: true
@@ -120,6 +145,7 @@ Resources:
 
   WebBucketPolicy:
     Type: AWS::S3::BucketPolicy
+    Condition: WithCdn
     Properties:
       Bucket: !Ref WebBucket
       PolicyDocument:
@@ -135,11 +161,16 @@ Resources:
 Outputs:
   WebsiteUrl:
     Description: Live prototype URL (submit this)
-    Value: !Sub "https://${Cdn.DomainName}"
+    Value: !If
+      - WithCdn
+      - !Sub "https://${Cdn.DomainName}"
+      - !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"
   ApiUrl:
     Description: Direct API URL (for testing)
     Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com/api"
   WebBucketName:
+    Condition: WithCdn
     Value: !Ref WebBucket
   DistributionId:
+    Condition: WithCdn
     Value: !Ref Cdn

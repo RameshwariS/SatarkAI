@@ -91,8 +91,14 @@ def speak(text: str, lang: str) -> str:
         raise ValueError("Audio is available in Hindi and English for now.")
     if MOCK:
         return ""
-    resp = client("polly").synthesize_speech(
-        Text=text[:2900], OutputFormat="mp3", VoiceId="Kajal", Engine="neural", LanguageCode=POLLY_LANG[lang])
+    try:
+        resp = client("polly").synthesize_speech(
+            Text=text[:2900], OutputFormat="mp3", VoiceId="Kajal", Engine="neural", LanguageCode=POLLY_LANG[lang])
+    except Exception:
+        # Fallback if the neural voice isn't available in this region or account:
+        # Aditi is Polly's standard Indian voice (Hindi and Indian English).
+        resp = client("polly").synthesize_speech(
+            Text=text[:2900], OutputFormat="mp3", VoiceId="Aditi", Engine="standard", LanguageCode=POLLY_LANG[lang])
     return base64.b64encode(resp["AudioStream"].read()).decode()
 
 

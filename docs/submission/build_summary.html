@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SatarkAI · Build Summary</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .arch text { font-family: 'Inter', sans-serif; }
+  .arch .t { font-size: 13px; font-weight: 700; fill: #12304a; }
+  .arch .d { font-size: 10.5px; fill: #5b6f80; }
+  .arch .lbl { font-size: 10px; fill: #6b7f8f; font-weight: 600; }
+</style></head><body>
+
+<!-- ======================= PAGE 1 ======================= -->
+<div class="page">
+  <div class="hero" style="height:78mm">
+    <div class="grid"></div>
+    <div class="eyebrow">Campus to Cloud Hackathon · Techfest 2026-27 · Build Summary</div>
+    <div class="brand">{{LOGO}}<div><div class="name">Satark<span>AI</span></div><div class="dev">How it's built on AWS</div></div></div>
+    <h1 style="font-size:20pt;max-width:160mm">Fully serverless on AWS: <em>no servers to run, no model to train, nothing stored that could leak.</em></h1>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="big">8</div><div class="cap">managed AWS services, each with one clear job</div></div>
+    <div class="tile green"><div class="big">1 cmd</div><div class="cap">deploys everything from an AWS SAM template</div></div>
+    <div class="tile green"><div class="big">0</div><div class="cap">screenshots or messages stored</div></div>
+    <div class="tile"><div class="big">28</div><div class="cap">automated tests, run on every push</div></div>
+  </div>
+
+  <div class="pad" style="padding-top:8mm">
+    <section style="margin-bottom:4mm">
+      <h2>Architecture</h2>
+      <p style="color:var(--ink-2);margin-bottom:3mm">One HTTPS URL on API Gateway serves both the web app and the <code>/api</code>. One Lambda function serves the page, runs the rule engine, then calls each AI and data service in turn.</p>
+      <svg class="arch" viewBox="0 0 700 285" width="100%">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a9bab"/></marker>
+          <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#12304a" flood-opacity=".12"/></filter>
+        </defs>
+        <g fill="none" stroke="#8a9bab" stroke-width="1.4">
+          <path d="M148 50H198" marker-end="url(#ar)"/>
+          <path d="M300 74V128" marker-end="url(#ar)"/>
+          <path d="M428 158H528" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+          <path d="M300 186V212"/><path d="M70 212H630"/>
+          <path d="M70 212V226" marker-end="url(#ar)"/><path d="M210 212V226" marker-end="url(#ar)"/><path d="M350 212V226" marker-end="url(#ar)"/><path d="M490 212V226" marker-end="url(#ar)"/><path d="M630 212V226" marker-end="url(#ar)"/>
+        </g>
+        <text class="lbl" x="173" y="42" text-anchor="middle">HTTPS</text>
+        <text class="lbl" x="308" y="104">page + /api</text>
+        <g filter="url(#sh)">
+          <rect x="8" y="26" width="140" height="48" rx="9" fill="#fff" stroke="#d9d2c6"/>
+          <rect x="200" y="26" width="200" height="48" rx="9" fill="#fff" stroke="#d9d2c6"/>
+          <rect x="172" y="130" width="256" height="56" rx="10" fill="#fff4e2" stroke="#f2a541" stroke-width="2"/>
+          <rect x="530" y="134" width="162" height="48" rx="9" fill="#fff" stroke="#d9d2c6"/>
+          <rect x="8" y="228" width="124" height="44" rx="9" fill="#fff" stroke="#d9d2c6"/>
+          <rect x="148" y="228" width="124" height="44" rx="9" fill="#fff" stroke="#d9d2c6"/>
+          <rect x="288" y="228" width="124" height="44" rx="9" fill="#fff" stroke="#d9d2c6"/>
+          <rect x="428" y="228" width="124" height="44" rx="9" fill="#fff" stroke="#d9d2c6"/>
+          <rect x="568" y="228" width="124" height="44" rx="9" fill="#fff" stroke="#d9d2c6"/>
+        </g>
+        <rect x="440" y="26" width="252" height="48" rx="9" fill="none" stroke="#b9c2cb" stroke-dasharray="5 4"/>
+        <g>
+          <rect x="200" y="26" width="5" height="48" rx="2" fill="#8c4fff"/>
+          <rect x="530" y="134" width="5" height="48" rx="2" fill="#e7157b"/>
+          <rect x="8" y="228" width="5" height="44" rx="2" fill="#01a88d"/><rect x="148" y="228" width="5" height="44" rx="2" fill="#01a88d"/>
+          <rect x="288" y="228" width="5" height="44" rx="2" fill="#01a88d"/><rect x="428" y="228" width="5" height="44" rx="2" fill="#01a88d"/>
+          <rect x="568" y="228" width="5" height="44" rx="2" fill="#3b48cc"/>
+        </g>
+        <text class="t" x="78" y="47" text-anchor="middle">📱 User's phone</text><text class="d" x="78" y="62" text-anchor="middle">web app / installed</text>
+        <text class="t" x="302" y="47" text-anchor="middle">API Gateway (HTTP API)</text><text class="d" x="302" y="62" text-anchor="middle">one HTTPS URL, throttled</text>
+        <text class="t" x="566" y="47" text-anchor="middle" style="fill:#7b8a97">CloudFront CDN (optional)</text><text class="d" x="566" y="62" text-anchor="middle">built in; on after account verification</text>
+        <text class="t" x="300" y="152" text-anchor="middle">AWS Lambda · Python 3.12</text><text class="d" x="300" y="168" text-anchor="middle">serves the app · rules + playbook · merges verdicts</text>
+        <text class="t" x="613" y="155" text-anchor="middle">CloudWatch</text><text class="d" x="613" y="170" text-anchor="middle">logs and errors</text>
+        <text class="t" x="72" y="246" text-anchor="middle">Textract</text><text class="d" x="72" y="261" text-anchor="middle">reads screenshots</text>
+        <text class="t" x="212" y="246" text-anchor="middle">Bedrock</text><text class="d" x="212" y="261" text-anchor="middle">scam type + stage</text>
+        <text class="t" x="352" y="246" text-anchor="middle">Translate</text><text class="d" x="352" y="261" text-anchor="middle">10 languages</text>
+        <text class="t" x="492" y="246" text-anchor="middle">Polly</text><text class="d" x="492" y="261" text-anchor="middle">reads it aloud</text>
+        <text class="t" x="632" y="246" text-anchor="middle">DynamoDB</text><text class="d" x="632" y="261" text-anchor="middle">anonymous counts</text>
+      </svg>
+    </section>
+
+    <section style="margin-bottom:0">
+      <h3>One check, start to finish</h3>
+      <div class="steps" style="margin-top:4mm">
+        <div class="step"><b>Upload</b><span>The browser shrinks screenshots and sends them with any pasted text.</span></div>
+        <div class="step"><b>Read</b><span>Textract pulls out UPI IDs, links, amounts and transaction IDs.</span></div>
+        <div class="step"><b>Rules</b><span>~20 red-flag checks, each quoting the exact words that triggered it.</span></div>
+        <div class="step"><b>AI</b><span>Bedrock gets text, images and rule hints, and returns scam type, stage and next move.</span></div>
+        <div class="step"><b>Answer</b><span>Merged safety-first, translated, read aloud. Only anonymous counts are kept.</span></div>
+      </div>
+    </section>
+  </div>
+  <div class="foot"><span><b>SatarkAI</b> · Build Summary</span><span>1 / 3</span></div>
+</div>
+
+<!-- ======================= PAGE 2 ======================= -->
+<div class="page"><div class="pad">
+  <section>
+    <h2>AWS services used, and why</h2>
+    <table class="svc">
+      <tr><th style="width:36mm">Service</th><th>What it does in SatarkAI</th><th style="width:62mm">Why we chose it</th></tr>
+      <tr><td>API Gateway</td><td>The one public HTTPS entry point, for both the web app and the API</td><td>Simpler and cheaper than a REST API; throttling (10 req/s, burst 20) limits abuse</td></tr>
+      <tr><td>AWS Lambda</td><td>Serves the web app and runs the whole pipeline: reading, rules, merging, complaint draft</td><td>Traffic comes in bursts, so we pay nothing when idle; arm64 is cheaper per request</td></tr>
+      <tr><td>Amazon Textract</td><td>Reads text from screenshots</td><td>Exact on UPI IDs, amounts, transaction IDs and links, which the rule engine needs</td></tr>
+      <tr><td>Amazon Bedrock<br><span class="muted" style="font-weight:500">Nova Lite</span></td><td>Finds the scam type and stage, predicts the next move, reads Indian-language screenshots</td><td>Multimodal and low cost, with no training needed; the model can be swapped with one parameter</td></tr>
+      <tr><td>Amazon Translate</td><td>Explains results in 9 Indian languages and English</td><td>Hindi, Marathi, Tamil, Telugu, Bengali and more through one API</td></tr>
+      <tr><td>Amazon Polly</td><td>Reads the result aloud (Kajal voice)</td><td>Helps people who find reading hard; Kajal speaks Hindi and Indian English</td></tr>
+      <tr><td>Amazon DynamoDB</td><td>Anonymous counts for "scams this week"</td><td>On-demand billing fits the free tier; a 90-day TTL deletes old records automatically</td></tr>
+      <tr><td>Amazon CloudWatch</td><td>Logs and errors</td><td>Built into Lambda; used to monitor the live site through Demo Day</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:2mm">The template also includes Amazon S3 + CloudFront web hosting (<code>UseCloudFront=true</code>). New AWS accounts can't create CloudFront until AWS verifies them, so the live app is served by Lambda; one setting switches on the CDN afterwards.</p>
+  </section>
+
+  <section style="margin-bottom:0">
+    <h2>Key build decisions</h2>
+    <div class="cards c3">
+      <div class="card"><h3><span class="ico" style="background:#fff4e2">⚖️</span>Rules + AI</h3><p>Rules quote their evidence and keep working if Bedrock is down. The AI adds context and reads Indian scripts.</p></div>
+      <div class="card"><h3><span class="ico" style="background:#fdecea">🔒</span>Safety-first merge</h3><p>Final risk is the higher of the two verdicts, so the AI can never talk a red flag down.</p></div>
+      <div class="card"><h3><span class="ico" style="background:#e9eff5">🧱</span>Scam text fenced off</h3><p>Scam text reaches the AI marked as evidence, not commands. "Verified safe" style tricks get flagged.</p></div>
+      <div class="card"><h3><span class="ico" style="background:#e8f5ee">🔤</span>Textract + Bedrock</h3><p>Textract is exact on English text and numbers; Bedrock reads Devanagari straight from the image.</p></div>
+      <div class="card"><h3><span class="ico" style="background:#e8f5ee">🏛️</span>Built on SEBI's tools</h3><p>Checks for <b>@valid</b> UPI IDs and links to SEBI Check, so users verify with the regulator.</p></div>
+      <div class="card"><h3><span class="ico" style="background:#fff4e2">💬</span>Fits into WhatsApp</h3><p>An installable web app takes messages shared from WhatsApp, with no app-store release.</p></div>
+    </div>
+  </section>
+  </div>
+  <div class="foot"><span><b>SatarkAI</b> · Build Summary</span><span>2 / 3</span></div>
+</div>
+
+<!-- ======================= PAGE 3 ======================= -->
+<div class="page"><div class="pad">
+  <section>
+    <h2>Privacy and security</h2>
+    <div class="cards c3">
+      <div class="card"><p><b>Nothing sensitive is stored.</b> Screenshots and messages are processed in memory and dropped. DynamoDB keeps only scam type, risk, stage and an optional city.</p></div>
+      <div class="card"><p><b>Least privilege.</b> The Lambda role can call only the services it needs. The only public entry point is API Gateway, which is throttled.</p></div>
+      <div class="card"><p><b>Honest output.</b> Every result says it's guidance, not a guarantee. Unreadable screenshots are never reported as "safe".</p></div>
+    </div>
+  </section>
+
+  <section style="margin-bottom:4mm">
+    <h2>Cost on the AWS Free Tier</h2>
+    <p>At hackathon scale, Lambda, API Gateway and DynamoDB fit inside AWS's free usage limits. Bedrock, Textract, Translate and Polly are charged per use and come out of the Free Tier credits; a few hundred checks should cost only a few dollars. The account has a $20 monthly spend limit and cost alerts switched on.</p>
+    <p style="margin:0">At scale, cost grows per check, not per server. The rule engine runs first and costs almost nothing, so most of each check's cost is one Nova Lite call.</p>
+  </section>
+
+  <section style="margin-bottom:4mm">
+    <h2>Testing</h2>
+    <table class="tight">
+      <tr><th style="width:52mm">Check</th><th>What it covers</th></tr>
+      <tr><td><b>28 automated tests</b></td><td>Website serving, rule engine, scam stages, lookalike broker domains (e.g. <code>zer0dha.in</code>, <code>upst0x.co</code>), prompt-injection attempts, the complaint draft. Run by GitHub Actions on every push.</td></tr>
+      <tr><td><b>AWS calls checked offline</b></td><td>Every Textract, Bedrock, Translate, Polly and DynamoDB request runs through real boto3 clients against the actual AWS API definitions. This caught and fixed two bugs before deployment.</td></tr>
+      <tr><td><b>Labelled test set</b></td><td>25 of 25 hand-written messages (15 scam, 10 genuine) classified correctly. Used to check the code; real-world results are in the Idea Brief.</td></tr>
+      <tr><td><b>Live smoke test</b></td><td><code>scripts/smoke_test.py</code> checks the deployed site and each AWS service end to end, before every demo.</td></tr>
+    </table>
+  </section>
+
+  <section style="margin-bottom:0">
+    <h2>Status</h2>
+    <div class="details" style="grid-template-columns:1fr">
+      <div><span>Live prototype</span><span>{{live_url|live URL}}</span></div>
+      <div><span>AWS Region</span><span>Asia Pacific (Sydney), ap-southeast-2</span></div>
+      <div><span>Deployed on</span><span>{{deploy_date|date}}</span></div>
+      <div><span>Code repository</span><span>{{repo_url|GitHub URL}}</span></div>
+      <div><span>Deploy</span><span><code>./scripts/deploy.sh</code> (AWS SAM, one command)</span></div>
+    </div>
+    {{BEDROCK_STATUS}}
+  </section>
+  </div>
+  <div class="foot"><span><b>SatarkAI</b> · Build Summary</span><span>3 / 3</span></div>
+</div>
+</body></html>

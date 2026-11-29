@@ -128,7 +128,7 @@ def test_model_returns_garbage_falls_back_to_rules(live):
     install_all(live, model="Sorry, I can't help with that.")
     out = analyzer.analyze({"text": "Guaranteed 5% daily returns. Pay to x.y@paytm", "lang": "en"})
     assert out["risk"] == "high" and out["ai_used"] is False
-    assert any("AI model unavailable" in n for n in out["notes"])
+    assert not any("unavailable" in n for n in out["notes"])   # no broken-looking note for users
 
 
 def test_model_in_code_fence_and_odd_types(live):
@@ -183,3 +183,21 @@ def test_prompt_injection_is_fenced_and_flagged(live):
     assert sent.count("</untrusted_input>") == 2  # the attacker's closing tag was neutralised
     assert out["risk"] == "high"
     assert any(fl["title"] == "Message tries to fool safety checks" for fl in out["flags"])
+
+
+def test_speak_falls_back_to_standard_voice(live):
+    f = install_all(live)
+    first = {"n": 0}
+    ok = f["polly"].respond
+
+    def respond(p):
+        first["n"] += 1
+        if p.get("Engine") == "neural":
+            raise live["polly"].exceptions.EngineNotSupportedException(
+                {"Error": {"Code": "EngineNotSupportedException", "Message": "no neural here"}}, "SynthesizeSpeech")
+        return ok(p)
+    f["polly"].respond = respond
+    r = app.handler({"requestContext": {"http": {"method": "POST"}}, "rawPath": "/api/speak",
+                     "body": json.dumps({"text": "नमस्ते", "lang": "hi"})})
+    assert r["statusCode"] == 200
+    assert (f["polly"].calls[-1]["VoiceId"], f["polly"].calls[-1]["Engine"]) == ("Aditi", "standard")

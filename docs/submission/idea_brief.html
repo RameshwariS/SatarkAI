@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SatarkAI · Idea Brief</title>
+<link rel="stylesheet" href="style.css"></head><body>
+
+<!-- ======================= PAGE 1 ======================= -->
+<div class="page">
+  <div class="hero" style="height:104mm">
+    <div class="grid"></div>
+    <div class="eyebrow">Campus to Cloud Hackathon · Techfest 2026-27 · Idea Brief</div>
+    <div class="brand">{{LOGO}}<div><div class="name">Satark<span>AI</span></div><div class="dev">सतर्क AI · "stay alert"</div></div></div>
+    <h1>Investment scams take your money in stages. <em>SatarkAI stops them at stage 3.</em></h1>
+    <p class="sub">Share a WhatsApp message or screenshot. In your own language, SatarkAI tells you if it's a scam, which stage you're at, what the scammer will do next, and what to do now.</p>
+    <img class="shot" src="img/stage3.png" alt="SatarkAI showing the scam stage" style="top:22mm;bottom:auto;width:50mm">
+  </div>
+
+  <div class="tiles">
+    <div class="tile red"><div class="big">₹19,813 cr</div><div class="cap">lost by Indians to cheating and financial fraud in 2025</div></div>
+    <div class="tile"><div class="big">77%</div><div class="cap">of it went to <b>fake investment schemes</b></div></div>
+    <div class="tile green"><div class="big">10</div><div class="cap">languages: 9 Indian + English, with audio</div></div>
+    <div class="tile green"><div class="big">Live</div><div class="cap">on AWS, and demoed on a real phone</div></div>
+  </div>
+
+  <div class="pad" style="padding-top:8mm">
+    <section style="margin-bottom:5mm">
+      <h2>The idea in 30 seconds</h2>
+      <p class="lead">Fake "VIP stock-tips" groups on WhatsApp and Telegram run for weeks, then move victims onto fake trading apps that show fake profits and demand a "tax" before any withdrawal. Spam filters can't see inside a group chat, so <b>nothing warns people until the money is gone</b>.</p>
+      <p class="lead">SatarkAI reads the chat or screenshot, matches it against how these scams unfold, and explains the danger <b>before</b> the next payment. If the user has already paid, it gives the first-hour steps and pre-fills their cyber-crime complaint.</p>
+    </section>
+
+    <section style="margin-bottom:5mm">
+      <h3 style="margin-bottom:2mm">Submission details</h3>
+      <div class="details">
+        <div><span>Team</span><span>{{team_name|team name}}</span></div>
+        <div><span>Team ID</span><span>{{team_id|Team ID}}</span></div>
+        <div><span>Members</span><span>{{team_members|names}}</span></div>
+        <div><span>AWS Builder Center alias</span><span>{{builder_alias|alias}}</span></div>
+        <div><span>Live prototype</span><span>{{live_url|live URL}}</span></div>
+        <div><span>Code repository</span><span>{{repo_url|GitHub URL}}</span></div>
+        <div><span>Demo video</span><span>{{video_url|video link}}</span></div>
+        <div><span>Build summary</span><span>SatarkAI · Build Summary (PDF)</span></div>
+      </div>
+    </section>
+    <section style="margin-bottom:0">
+      <div class="callout navy" style="padding:4mm 5.5mm">
+        <div style="font-size:8pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f2a541;margin-bottom:2.5mm">Built on AWS, fully serverless</div>
+        <div class="chips">
+          <span>Amazon Bedrock</span><span>Amazon Textract</span><span>Amazon Translate</span><span>Amazon Polly</span><span>AWS Lambda</span>
+          <span>Amazon DynamoDB</span><span>Amazon API Gateway</span><span>Amazon CloudWatch</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="foot"><span><b>SatarkAI</b> · Idea Brief</span><span>1 / 4</span></div>
+</div>
+
+<!-- ======================= PAGE 2 ======================= -->
+<div class="page"><div class="pad">
+  <section>
+    <h2><span class="num">1</span>The problem</h2>
+    <p class="lead">Indians lost about <b>₹19,813 crore</b> to cheating and financial fraud in 2025, and <b>77%</b> of it went to fake investment schemes (I4C data). Digital-arrest scams, which get the headlines, were about 8% of losses.</p>
+    <p>These scams are slow and patient. A fake "professor" shares free tips while fake members post profit screenshots. Weeks later, the victim is moved onto a trading app that shows big gains, and when they try to withdraw, they're told to pay a "tax" first. They fool careful, educated people: retired engineers and finance professionals have lost crores.</p>
+
+    <h3 style="margin-top:4mm">How the money disappears <span class="muted small" style="font-weight:500">(illustrative example)</span></h3>
+    <div class="stages">
+      <div class="st"><div class="n">STAGE 1</div><div class="t">Hook</div><div class="m">₹0</div></div>
+      <div class="st"><div class="n">STAGE 2</div><div class="t">Trust</div><div class="m">₹0</div></div>
+      <div class="st catch"><div class="n">STAGE 3</div><div class="t">Fake app</div><div class="m">₹25,000</div></div>
+      <div class="st"><div class="n">STAGE 4</div><div class="t">Bigger deposits</div><div class="m">₹1,75,000</div></div>
+      <div class="st hot"><div class="n">STAGE 5</div><div class="t">Pay "tax" to withdraw</div><div class="m">₹4,72,000</div></div>
+      <div class="st hot"><div class="n">STAGE 6</div><div class="t">Group deleted</div><div class="m">All gone</div></div>
+    </div>
+    <p class="small muted">Every stage SatarkAI stops someone at protects everything they would have paid in the stages after it.</p>
+  </section>
+
+  <section>
+    <h3>Why today's tools miss it</h3>
+    <table class="cmp">
+      <tr><th></th><th>Spam filters<br>(Truecaller, telecom)</th><th>SEBI Check</th><th class="us">SatarkAI</th></tr>
+      <tr><td>Warns about known spam numbers</td><td class="yes">✓</td><td class="no">✗</td><td class="us no">✗</td></tr>
+      <tr><td>Verifies a broker's UPI ID or bank account</td><td class="no">✗</td><td class="yes">✓</td><td class="us"><span class="part">flags it, then<br>links to SEBI Check</span></td></tr>
+      <tr><td>Reads the group chat and screenshots</td><td class="no">✗</td><td class="no">✗</td><td class="us yes">✓</td></tr>
+      <tr><td>Says which stage you're at and what comes next</td><td class="no">✗</td><td class="no">✗</td><td class="us yes">✓</td></tr>
+      <tr><td>Explains why, in your own language</td><td class="no">✗</td><td class="no">✗</td><td class="us yes">✓</td></tr>
+      <tr><td>Helps after you've already paid</td><td class="no">✗</td><td class="no">✗</td><td class="us yes">✓</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:2mm">SatarkAI doesn't replace these tools. It covers the gap between them, and sends people to SEBI's own tools to confirm.</p>
+  </section>
+
+  <section style="margin-bottom:0">
+    <h2><span class="num">2</span>Who it's for</h2>
+    <div class="cards c3">
+      <div class="card"><h3><span class="ico" style="background:#fff4e2">📈</span>Retail investors</h3><p>First-time and experienced investors pulled in by a rising market, including retired people with savings to protect.</p></div>
+      <div class="card"><h3><span class="ico" style="background:#e8f5ee">👨‍👩‍👧</span>Families</h3><p>Sons and daughters who want to check a message a parent forwarded, and get warned before the parent pays.</p></div>
+      <div class="card"><h3><span class="ico" style="background:#fdecea">🆘</span>Victims</h3><p>People who have already paid and don't know what to do in the first hour, when acting fast matters most.</p></div>
+    </div>
+    <p class="small" style="margin-top:3mm;color:var(--ink-2)">Built for how India uses phones: free, no login, works on a basic Android browser, installs like an app, and accepts messages shared straight from WhatsApp.</p>
+  </section>
+  </div>
+  <div class="foot"><span><b>SatarkAI</b> · Idea Brief</span><span>2 / 4</span></div>
+</div>
+
+<!-- ======================= PAGE 3 ======================= -->
+<div class="page"><div class="pad">
+  <section>
+    <h2><span class="num">3</span>How it works</h2>
+    <div class="steps" style="margin-top:5mm">
+      <div class="step"><b>Share</b><span>Tap Share in WhatsApp and pick SatarkAI, or paste text and add up to 3 screenshots.</span></div>
+      <div class="step"><b>Read</b><span>Amazon Textract reads the screenshot. The AI also reads Hindi, Marathi and other scripts.</span></div>
+      <div class="step"><b>Check twice</b><span>~20 rule-based red flags, plus an AI model that knows the 5 main Indian investment-scam patterns, stage by stage.</span></div>
+      <div class="step"><b>Explain</b><span>Risk level, scam stage, the scammer's next move and highlighted red flags, in 10 languages, with audio.</span></div>
+      <div class="step"><b>Act</b><span>Warn family on WhatsApp in one tap. Already paid? Call 1930 and send a pre-filled complaint.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>What the user sees</h3>
+    <div class="shots">
+      <figure><img src="img/verdict.png" alt=""><figcaption><b>A clear verdict</b>, in the user's language, with audio and a one-tap family alert.</figcaption></figure>
+      <figure><img src="img/stage.png" alt=""><figcaption><b>The scam stage</b> and what the scammer will most likely do next.</figcaption></figure>
+      <figure><img src="img/highlight.png" alt=""><figcaption><b>The exact words</b> that are red flags, marked in the user's own message.</figcaption></figure>
+      <figure><img src="img/complaint.png" alt=""><figcaption><b>"I already paid":</b> a complaint draft filled in from payment screenshots.</figcaption></figure>
+    </div>
+    <p class="small muted" style="margin-top:2mm">Screens from the working prototype, checking a sample scam message.</p>
+  </section>
+
+  <section style="margin-bottom:0">
+    <h3>What makes it different</h3>
+    <div class="cards c2">
+      <div class="card"><h3><span class="ico" style="background:#fff4e2">🔮</span>It predicts the next step</h3><p>Saying "next they'll ask for a withdrawal tax" lets people see the trap before it closes. Spam filters and SEBI Check can't tell you where you are in the scam.</p></div>
+      <div class="card"><h3><span class="ico" style="background:#fdecea">⏱️</span>It helps after the scam</h3><p>Victims often lose the first hour working out what to do. SatarkAI hands them the steps and a ready complaint with every transaction detail.</p></div>
+      <div class="card"><h3><span class="ico" style="background:#e8f5ee">🏛️</span>It builds on SEBI's own rules</h3><p>Since 1 Oct 2025, SEBI-registered brokers collect money only through <b>@valid</b> UPI IDs. A personal UPI ID in an "investment" chat is a hard, checkable red flag.</p></div>
+      <div class="card"><h3><span class="ico" style="background:#e9eff5">🛡️</span>It's safe by design</h3><p>The AI can raise the risk but never lower a rule-based "high", and messages that try to trick it get flagged. No messages, screenshots or phone numbers are stored.</p></div>
+    </div>
+  </section>
+  </div>
+  <div class="foot"><span><b>SatarkAI</b> · Idea Brief</span><span>3 / 4</span></div>
+</div>
+
+<!-- ======================= PAGE 4 ======================= -->
+<div class="page"><div class="pad">
+  <section>
+    <h2><span class="num">4</span>Impact</h2>
+    <p class="lead">Investment scams take money in stages, so <b>every stage SatarkAI stops someone at protects everything they would have paid after it</b>. In reported cases, those later payments have run to lakhs, even crores. For people who have already paid, reporting within the first hour gives the best chance of the money being frozen before it moves on.</p>
+
+    <h3 style="margin-top:5mm">What we have verified so far</h3>
+    <table>
+      <tr><th>Check</th><th style="width:70mm">Result</th></tr>
+      <tr><td>Live prototype on AWS, used end to end on an iPhone (see demo video)</td><td>Working: screenshot read, verdict, stage, next move, complaint draft</td></tr>
+      <tr><td>25 hand-written test messages (15 scam, 10 genuine)</td><td>25 of 25 classified correctly (used to check the code)</td></tr>
+      <tr><td>Genuine SIP reminder from a mutual fund</td><td>"No clear scam signs": no false alarm</td></tr>
+      <tr><td>Languages checked on the live site</td><td>Hindi, Marathi and Malayalam results shown correctly</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:2.5mm"><b>Next, before Demo Day:</b> test on 50+ real scam messages from news reports, police and SEBI advisories, and with family members, to measure how many scams are caught and how many genuine messages are wrongly flagged.</p>
+  </section>
+
+  <section>
+    <div class="callout navy" style="padding:7mm 8mm">
+      <div class="quote">Anyone in India with a smartphone, a UPI app and savings is a target, and these scams are built to fool careful, educated people.</div>
+      <p style="margin:3.5mm 0 0;color:#c9d7e3;font-size:10pt">SatarkAI is <b>free</b>, works <b>in the user's language</b>, and lives <b>inside WhatsApp's share menu</b>, exactly where these scams happen. Every check also feeds an anonymous "scams this week" view, showing which scam type is spreading.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Where it can go next</h3>
+    <div class="cards c3">
+      <div class="card"><p><b>Voice notes.</b> Scam groups also send audio; Amazon Transcribe can check them the same way.</p></div>
+      <div class="card"><p><b>RBI alert list.</b> Check platform names against the RBI's list of unauthorised forex platforms.</p></div>
+      <div class="card"><p><b>Partnerships.</b> Banks and cyber cells could share SatarkAI with people they know are being targeted.</p></div>
+    </div>
+  </section>
+
+  <section style="margin-bottom:0">
+    <h3>Sources</h3>
+    <p class="src">
+      I4C / National Cyber Crime Reporting Portal data for 2025, as reported by <a href="https://www.newsbytesapp.com/news/science/this-is-how-much-india-lost-to-cybercrimes-in-6-years/story">NewsBytes</a> and <a href="https://theprint.in/india/cybercrime-saw-24-spike-in-2025-indians-lost-rs-22495-crore-mainly-in-investment-scams/2859930">ThePrint</a> ·
+      <a href="https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1759322811695.pdf">SEBI press release on @valid UPI handles and SEBI Check, 1 Oct 2025</a> ·
+      <a href="https://siportal.sebi.gov.in/intermediary/sebi-check">SEBI Check</a>
+    </p>
+  </section>
+  </div>
+  <div class="foot"><span><b>SatarkAI</b> · Idea Brief</span><span>4 / 4</span></div>
+</div>
+</body></html>

@@ -21,6 +21,8 @@ The code, docs and test tools are built. What's left needs **your AWS account, r
 
 ## Day 1 (today/tomorrow): accounts and deploy
 
+> **First time on AWS? Follow [AWS_SETUP.md](AWS_SETUP.md)** step by step (Linux). It covers the account, MFA, budget alert, an IAM user, installing the tools, `aws login`, deploying and troubleshooting. The steps below are the short version.
+
 ### 1. Accounts (30 min)
 - [ ] **AWS Builder Center:** create a profile, claim your alias and **write the alias down** (needed at submission).
 - [ ] **Student verification** through SheerID on Builder Center. **Do it by 27 Nov**; it can take time and is required to win.
@@ -34,12 +36,12 @@ The code, docs and test tools are built. What's left needs **your AWS account, r
 - Error about quota, "0 TPM", or access → Billing → **Upgrade to Paid plan** (your credits still apply; the budget alert protects you) → try again.
 
 ### 3. Deploy (30–60 min the first time)
-Install on your laptop: [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html), Python 3.12.
+Install on your laptop: AWS CLI v2 (2.32 or newer) and AWS SAM CLI. Exact Linux commands: AWS_SETUP.md, step 4.
 
 ```bash
-aws configure                 # access key of an IAM user (not root), region us-east-1
+aws login                     # sign in as your IAM user, region us-east-1 (AWS_SETUP.md, step 5)
 unzip satark-ai.zip && cd satark-ai
-cd backend && python -m pytest -q && cd ..     # 14 passed
+cd backend && python -m pytest -q && cd ..     # 26 passed
 ./scripts/deploy.sh satark-ai us-east-1    # prints "Live URL: https://dxxxx.cloudfront.net"
 python scripts/smoke_test.py https://dxxxx.cloudfront.net
 ```
@@ -118,7 +120,7 @@ gh repo create satark-ai --public --source . --push     # or create on github.co
 - [ ] **Idea Brief:** fill in the Submission details table (team, Team ID, Builder Center alias, live URL, repo, video) and the **Results** table with your real numbers (steps 6–7).
 - [ ] **Build Summary:** fill in the deploy date and live URL under "Testing and status".
 - [ ] Search both docs for `[` to make sure no placeholder is left.
-- [ ] Export each doc as PDF for the Drive folder.
+- [ ] **Designed PDFs:** fill in `docs/submission/details.json` (team, URLs, real results), then run `python docs/submission/build_pdfs.py`. Empty fields show as yellow `[fill in]` boxes, so nothing slips through. Upload these two PDFs to the Drive folder.
 
 ---
 
@@ -140,6 +142,7 @@ gh repo create satark-ai --public --source . --push     # or create on github.co
 ---
 
 ## Until Demo Day (17 Dec, IIT Bombay)
+- [ ] **After results are announced:** run `./scripts/cleanup.sh` so nothing keeps costing money (AWS_SETUP.md, step 9).
 - [ ] **Keep the site live.** Don't delete the stack. Check the budget weekly, and run `smoke_test.py` the night before and the morning of the demo.
 - [ ] Have a backup: a screen recording of the demo, and `MOCK_AWS=1 python scripts/local_server.py` on your laptop in case the venue Wi-Fi fails.
 - [ ] Rehearse the 3-minute demo plus 2 minutes of Q&A. Likely questions:
